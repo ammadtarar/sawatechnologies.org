@@ -1,0 +1,139 @@
+@font-face {
+  font-family: "Bungee";
+  src: url("fonts/Bungee-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --bg: #0d0820;
+  --panel: #1c1838;
+  --edge: rgba(255, 79, 163, 0.35);
+  --pink: #ff4fa3;
+  --cyan: #2ef2c6;
+  --text: #f4f1ff;
+  --muted: #a9a3d6;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(900px 600px at 15% -10%, rgba(255, 79, 163, 0.22), transparent 60%),
+    radial-gradient(800px 600px at 110% 20%, rgba(46, 242, 198, 0.14), transparent 60%),
+    var(--bg);
+  min-height: 100vh;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+header.brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+header.brand img {
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(255, 79, 163, 0.35);
+}
+
+header.brand .name {
+  font-family: "Bungee", sans-serif;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  text-shadow: 0 0 18px rgba(255, 79, 163, 0.55);
+}
+
+header.brand .tag {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 28px;
+  font-family: "Bungee", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.6px;
+}
+
+nav a { color: var(--cyan); text-decoration: none; }
+nav a[aria-current="page"] { color: var(--pink); }
+
+h1, h2 {
+  font-family: "Bungee", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+}
+
+h1 { font-size: 30px; margin: 0 0 6px; }
+h2 { font-size: 19px; margin: 36px 0 10px; color: var(--pink); }
+
+.meta { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+
+a { color: var(--cyan); }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin: 16px 0;
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.card p { margin: 0; color: #dcd8f5; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin: 12px 0;
+}
+
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(169, 163, 214, 0.2);
+}
+
+th { color: var(--muted); font-weight: 600; }
+
+.contact {
+  display: inline-block;
+  font-family: "Bungee", sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: var(--pink);
+  padding: 12px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(255, 79, 163, 0.4);
+}
+
+footer {
+  margin-top: 56px;
+  color: var(--muted);
+  font-size: 14px;
+}
