@@ -1,78 +1,343 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="v-duo">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grabbit support</title>
-  <meta name="description" content="Help for Grabbit, the claw machine game for iPhone and iPhone Duo.">
-  <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grabbit Duo: a cozy 3D claw machine for iPhone and iPhone Duo</title>
+<meta name="description" content="Grab capsules, find the secret ones, collect them all. Grabbit Duo is a cozy 3D claw machine made for iPhone Duo, and it plays on every iPhone. Free on the App Store.">
+<link rel="canonical" href="https://sawatechnologies.org/grabbit/">
+<meta name="theme-color" content="#0b0620">
+<meta name="apple-itunes-app" content="app-id=6847041001">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grabbit Duo">
+<meta property="og:title" content="Grabbit Duo: a claw machine in your fold">
+<meta property="og:description" content="A cozy 3D claw machine made for iPhone Duo. Plays on every iPhone. Free on the App Store.">
+<meta property="og:url" content="https://sawatechnologies.org/grabbit/">
+<meta property="og:image" content="https://sawatechnologies.org/grabbit/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/poster-duo.webp" as="image">
+<script>
+  // Pick the hero before first paint: ?v=iphone shows the iPhone cut, anything else the Duo cut.
+  (function () {
+    var v = new URLSearchParams(location.search).get('v');
+    if (v === 'iphone' || location.hash === '#iphone') document.documentElement.className = 'v-iphone';
+  })();
+</script>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main>
-  <header class="brand">
-    <img src="assets/icon.png" alt="Grabbit app icon">
-    <div>
-      <div class="name">Grabbit</div>
-      <div class="tag">The claw machine in your pocket</div>
-    </div>
-  </header>
 
-  <nav>
-    <a href="index.html" aria-current="page">Support</a>
-    <a href="privacy.html">Privacy</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="rays"></div>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="capsule c1"><i></i></div>
+    <div class="capsule c2"><i></i></div>
+    <div class="capsule c3"><i></i></div>
+    <div class="capsule c4"><i></i></div>
+    <div class="capsule c5"><i></i></div>
+    <div class="scan"></div>
+  </div>
+
+  <nav class="topbar" aria-label="Main">
+    <a class="brandmark" href="#top" aria-label="Grabbit Duo home">
+      <img src="img/icon-256.webp" width="36" height="36" alt="">
+      <span>Grabbit Duo</span>
+    </a>
+    <div class="toplinks">
+      <a href="#how">How it plays</a>
+      <a href="#collection">Collection</a>
+      <a href="#help">Help</a>
+    </div>
   </nav>
 
-  <h1>Support</h1>
-  <p class="meta">Questions, problems or ideas? Write to us and we'll get back to you.</p>
-  <p><a class="contact" href="mailto:apps@sawatechnologies.org">Email support</a></p>
-  <p>apps@sawatechnologies.org</p>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <p class="led led-pink">FREE ON THE APP STORE</p>
+      <h1 class="neon" aria-label="Grabbit">GRABBIT</h1>
+      <p class="hero-title only-duo">A claw machine<br>in your fold.</p>
+      <p class="hero-title only-iphone">A claw machine<br>in your pocket.</p>
+      <p class="hero-sub only-duo">Made for iPhone Duo. Fold it halfway: the machine stands up, the controls lie flat. Plays on every iPhone too.</p>
+      <p class="hero-sub only-iphone">A cozy 3D claw machine for iPhone. Grab capsules, find the secret ones, collect them all. Even better on iPhone Duo.</p>
+      <div class="cta-row">
+        <a class="badge appstore" href="https://apps.apple.com/app/id6847041001" data-store>
+          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="180" height="60" alt="Download on the App Store" onerror="this.parentNode.classList.add('nobadge')">
+          <span class="badge-fallback">Download on the App Store</span>
+        </a>
+      </div>
+      <ul class="trust">
+        <li>Free to play</li>
+        <li>Fair odds, shown in game</li>
+        <li>Never pay-to-win</li>
+      </ul>
+    </div>
 
-  <h2>Common questions</h2>
+    <div class="hero-visual">
+      <div class="reel">
+        <video class="only-duo" data-auto muted playsinline loop preload="auto" poster="media/poster-duo.webp" width="720" height="1280">
+          <source src="media/promo-duo.mp4" type="video/mp4">
+        </video>
+        <video class="only-iphone" data-auto muted playsinline loop preload="none" poster="media/poster-iphone.webp" width="720" height="1280">
+          <source src="media/promo-iphone.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#duo" aria-label="Scroll down"><span></span></a>
+</header>
 
-  <div class="card">
-    <h3>How do I play?</h3>
-    <p>Move the joystick to aim the claw, then press DROP. If the claw holds on, the capsule drops into the prize hole and it's yours. Tap the capsule to open it.</p>
+<!-- Sticky download bar (phones) -->
+<div class="sticky" id="sticky" aria-hidden="true">
+  <img class="sticky-icon" src="img/icon-256.webp" width="44" height="44" alt="">
+  <div class="sticky-text">
+    <strong>Grabbit Duo</strong>
+    <span>Free claw machine game</span>
+  </div>
+  <a class="badge appstore small" href="https://apps.apple.com/app/id6847041001" data-store tabindex="-1">
+    <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="120" height="40" alt="Download on the App Store" onerror="this.parentNode.classList.add('nobadge')">
+    <span class="badge-fallback">Get it</span>
+  </a>
+</div>
+
+<main id="main">
+
+<!-- ============================ DUO ============================ -->
+<section class="sec duo" id="duo">
+  <div class="wrap duo-grid">
+    <div class="duo-copy" data-reveal>
+      <p class="led led-cyan">FOLD IT HALFWAY</p>
+      <h2 class="h2">Made for<br><span class="grad">iPhone Duo.</span></h2>
+      <p class="lead">Grabbit turns the fold into a real arcade cabinet. The machine stands on the top screen, the joystick and DROP button lie flat below, right under your thumbs.</p>
+      <ol class="steps">
+        <li data-reveal style="--d:1"><span class="num">1</span><div><strong>Fold halfway</strong><p>Machine up top, controls flat below. It sits on the table like a tiny cabinet.</p></div></li>
+        <li data-reveal style="--d:2"><span class="num">2</span><div><strong>Peek from above</strong><p>Tilt the top half back to look into the machine from a little higher.</p></div></li>
+        <li data-reveal style="--d:3"><span class="num">3</span><div><strong>Close it</strong><p>Your shelf of figures shows on the outside screen.</p></div></li>
+      </ol>
+    </div>
+    <div class="duo-devices">
+      <figure class="dev dev-duo">
+        <img src="img/duo-play.webp" width="820" height="1129" loading="lazy" alt="Grabbit on iPhone Duo, open: the claw machine on the top half and the controls on the bottom half">
+        <figcaption>Open: machine up, controls down</figcaption>
+      </figure>
+      <figure class="dev dev-outer">
+        <img src="img/duo-outer-shelf.webp" width="560" height="781" loading="lazy" alt="Grabbit on the outside screen of iPhone Duo, showing the shelf of collected figures">
+        <figcaption>Closed: your shelf</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ IPHONE ============================ -->
+<section class="sec iphone" id="iphone">
+  <div class="wrap iphone-grid">
+    <figure class="dev dev-iphone">
+      <img src="img/ip-play.webp" width="600" height="1224" loading="lazy" alt="Grabbit on iPhone: the claw machine with the joystick and DROP button below">
+    </figure>
+    <div class="iphone-copy" data-reveal>
+      <p class="led led-pink">NO FOLD? NO PROBLEM</p>
+      <h2 class="h2">Plays on<br><span class="grad grad-2">every iPhone.</span></h2>
+      <p class="lead">The full game, the same machines, the same figures. Aim, drop, and hope the claw holds on.</p>
+      <div class="mini-reel" data-reveal style="--d:1">
+        <video data-auto muted playsinline loop preload="none" poster="media/poster-iphone.webp" width="720" height="1280" class="only-duo">
+          <source src="media/promo-iphone.mp4" type="video/mp4">
+        </video>
+        <video data-auto muted playsinline loop preload="none" poster="media/poster-duo.webp" width="720" height="1280" class="only-iphone">
+          <source src="media/promo-duo.mp4" type="video/mp4">
+        </video>
+        <span class="mini-label only-duo">The iPhone cut</span>
+        <span class="mini-label only-iphone">The iPhone Duo cut</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ HOW IT PLAYS ============================ -->
+<section class="sec how" id="how">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="led led-cyan">HOW IT PLAYS</p>
+      <h2 class="bungee-h">GRAB. <span class="pink">REVEAL.</span> COLLECT.</h2>
+    </div>
+    <div class="how-track">
+      <article class="how-card">
+        <figure class="dev dev-small">
+          <img class="only-duo" src="img/duo-grab.webp" width="820" height="1129" loading="lazy" alt="The claw grabbing a capsule on iPhone Duo">
+          <img class="only-iphone" src="img/ip-grab-c.webp" width="600" height="1224" loading="lazy" alt="The claw grabbing a capsule on iPhone">
+        </figure>
+        <div class="how-text" data-reveal>
+          <span class="step-led">01</span>
+          <h3>Grab</h3>
+          <p>Move the joystick to aim, press DROP, and watch the claw dive. If it holds on, the capsule is yours.</p>
+        </div>
+      </article>
+      <article class="how-card">
+        <figure class="dev dev-small">
+          <img class="only-duo" src="img/duo-capsule.webp" width="820" height="1129" loading="lazy" alt="A won capsule waiting to be opened on iPhone Duo">
+          <img class="only-iphone" src="img/ip-capsule.webp" width="600" height="1224" loading="lazy" alt="A won capsule waiting to be opened on iPhone">
+        </figure>
+        <div class="how-text" data-reveal style="--d:1">
+          <span class="step-led">02</span>
+          <h3>Reveal</h3>
+          <p>Tap the capsule to pop it open. Every one is a surprise, and some figures come out shiny.</p>
+        </div>
+      </article>
+      <article class="how-card">
+        <figure class="dev dev-small">
+          <img class="only-duo" src="img/duo-reveal-shiny.webp" width="820" height="1129" loading="lazy" alt="A shiny Mochi Cat figure revealed on iPhone Duo">
+          <img class="only-iphone" src="img/ip-reveal.webp" width="600" height="1224" loading="lazy" alt="The Puff figure revealed on iPhone">
+        </figure>
+        <div class="how-text" data-reveal style="--d:2">
+          <span class="step-led">03</span>
+          <h3>Collect</h3>
+          <p>Fill your shelf, clear levels for bonus capsules, and hunt down the secret ones.</p>
+        </div>
+      </article>
+    </div>
+    <ul class="facts" data-reveal>
+      <li><strong>Levels that grow with you</strong><span>Easy start, tougher claw. Clear a level, get a bonus capsule.</span></li>
+      <li><strong>No coins. No energy. No waiting.</strong><span>Play as long as you like.</span></li>
+      <li><strong>Fair odds</strong><span>Every figure's odds are shown in the game.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ COLLECTION ============================ -->
+<section class="sec collection" id="collection">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="led led-pink">SERIES 1 &middot; NEON NIGHT</p>
+      <h2 class="h2 center">20 little friends.<br><span class="grad">Who's inside?</span></h2>
+      <p class="lead center">Common ones, rare ones, secret ones, and a shiny version of every figure. Each capsule holds one.</p>
+    </div>
+
+    <div class="cards" >
+      <figure class="fig-card" data-reveal><img src="img/card-mochi-shiny.webp" width="640" height="640" loading="lazy" alt="Shiny Mochi Cat"><figcaption><strong>Mochi Cat</strong><span class="tag tag-shiny">Shiny</span></figcaption></figure>
+      <figure class="fig-card" data-reveal style="--d:1"><img src="img/card-puff.webp" width="640" height="640" loading="lazy" alt="Puff"><figcaption><strong>Puff</strong><span class="tag">Common</span></figcaption></figure>
+      <figure class="fig-card" data-reveal style="--d:2"><img src="img/card-zap.webp" width="640" height="640" loading="lazy" alt="Zap"><figcaption><strong>Zap</strong><span class="tag">Common</span></figcaption></figure>
+    </div>
   </div>
 
-  <div class="card">
-    <h3>What are levels?</h3>
-    <p>Each level is a small goal, like winning 3 prizes in 9 tries. Clear it to move up and get a bonus capsule with a figure you don't have yet. Miss it and you try the level again.</p>
+  <div class="marquee" aria-label="Some of the Neon Night figures">
+    <div class="marquee-track">
+      <div class="cap"><img src="img/fig-pip.webp" width="320" height="320" loading="lazy" alt="Pip"><span>Pip</span></div>
+      <div class="cap"><img src="img/fig-momo.webp" width="320" height="320" loading="lazy" alt="Momo"><span>Momo</span></div>
+      <div class="cap"><img src="img/fig-bun.webp" width="320" height="320" loading="lazy" alt="Bun"><span>Bun</span></div>
+      <div class="cap mystery"><img src="img/fig-secret-cat.webp" width="320" height="320" loading="lazy" alt="A figure not found yet"><span>???</span></div>
+      <div class="cap"><img src="img/fig-toto.webp" width="320" height="320" loading="lazy" alt="Toto"><span>Toto</span></div>
+      <div class="cap"><img src="img/fig-gumdrop.webp" width="320" height="320" loading="lazy" alt="Gumdrop"><span>Gumdrop</span></div>
+      <div class="cap"><img src="img/fig-fizz.webp" width="320" height="320" loading="lazy" alt="Fizz"><span>Fizz</span></div>
+      <div class="cap mystery"><img src="img/fig-secret-ghost.webp" width="320" height="320" loading="lazy" alt="A figure not found yet"><span>???</span></div>
+      <div class="cap"><img src="img/fig-nori.webp" width="320" height="320" loading="lazy" alt="Nori"><span>Nori</span></div>
+      <div class="cap"><img src="img/fig-puff.webp" width="320" height="320" loading="lazy" alt="Puff"><span>Puff</span></div>
+      <div class="cap"><img src="img/fig-zap.webp" width="320" height="320" loading="lazy" alt="Zap"><span>Zap</span></div>
+      <div class="cap mystery"><img src="img/fig-secret-bunny.webp" width="320" height="320" loading="lazy" alt="A figure not found yet"><span>???</span></div>
+    </div>
   </div>
+</section>
 
-  <div class="card">
-    <h3>How does it work on iPhone Duo?</h3>
-    <p>Fold your iPhone Duo halfway: the machine is on the top half and the controls lie flat below. Tilt the top half back to see in from a little higher. Close it to see your shelf on the outside screen.</p>
+<!-- ============================ MONTHLY ============================ -->
+<section class="sec monthly" id="monthly">
+  <div class="frost" aria-hidden="true"></div>
+  <div class="wrap monthly-grid">
+    <div class="monthly-copy" data-reveal>
+      <p class="led led-ice">EVERY MONTH</p>
+      <h2 class="h2">A brand-new series,<br><span class="grad grad-ice">free for everyone.</span></h2>
+      <p class="lead">A new set of figures drops every month. Nothing repeated, nothing recolored. Missed one? Past series wait for you in the Vault.</p>
+      <p class="next"><span class="led led-ice small">NEXT SERIES</span> <strong>1 January</strong></p>
+    </div>
+    <div class="sil-grid" aria-label="Silhouettes of next month's figures">
+      <div class="sil" data-reveal><img src="img/sil-1.webp" width="260" height="260" loading="lazy" alt=""></div>
+      <div class="sil" data-reveal style="--d:1"><img src="img/sil-2.webp" width="260" height="260" loading="lazy" alt=""></div>
+      <div class="sil" data-reveal style="--d:2"><img src="img/sil-3.webp" width="260" height="260" loading="lazy" alt=""></div>
+      <div class="sil" data-reveal style="--d:1"><img src="img/sil-4.webp" width="260" height="260" loading="lazy" alt=""></div>
+      <div class="sil" data-reveal style="--d:2"><img src="img/sil-5.webp" width="260" height="260" loading="lazy" alt=""></div>
+      <div class="sil" data-reveal style="--d:3"><img src="img/sil-6.webp" width="260" height="260" loading="lazy" alt=""></div>
+    </div>
   </div>
+</section>
 
-  <div class="card">
-    <h3>What does shaking do?</h3>
-    <p>Shaking bumps the machine and the prizes slide. During a try you get one bump; a second one is a TILT and the try is lost. You can turn shaking off in Settings.</p>
+<!-- ============================ STORE ============================ -->
+<section class="sec store" id="store">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="led led-cyan">MAKE IT YOURS</p>
+      <h2 class="h2 center">Pick your machine.<br><span class="grad">Pick what's inside.</span></h2>
+      <p class="lead center">Swap cabinets and prize packs whenever you like. It's all for looks: store items never change your odds.</p>
+    </div>
+    <div class="machines">
+      <figure class="machine" data-reveal><img src="img/machine-neon.webp" width="420" height="596" loading="lazy" alt="The Neon Arcade machine"><figcaption>Neon Arcade</figcaption></figure>
+      <figure class="machine" data-reveal style="--d:1"><img src="img/machine-diner.webp" width="420" height="596" loading="lazy" alt="The Diner machine"><figcaption>Diner</figcaption></figure>
+      <figure class="machine" data-reveal style="--d:2"><img src="img/machine-toyshop.webp" width="420" height="596" loading="lazy" alt="The Toy Shop machine"><figcaption>Toy Shop</figcaption></figure>
+    </div>
+    <div class="packs" data-reveal>
+      <div class="pack"><img src="img/pack-mys.webp" width="250" height="150" loading="lazy" alt=""><div><strong>Mystery Figures</strong><span>The monthly series. Free.</span></div></div>
+      <div class="pack"><img src="img/pack-plu.webp" width="265" height="150" loading="lazy" alt=""><div><strong>Plush Pals</strong><span>Soft toys to collect.</span></div></div>
+      <div class="pack"><img src="img/pack-foo.webp" width="268" height="150" loading="lazy" alt=""><div><strong>Food Friends</strong><span>Snacks with faces.</span></div></div>
+    </div>
   </div>
+</section>
 
-  <div class="card">
-    <h3>Are the odds fair?</h3>
-    <p>Every figure's odds are shown in the game, under SHELF, then SEE THE ODDS. Capsules can only be won by playing, never bought, and store items never change your odds.</p>
+<!-- ============================ FINAL CTA ============================ -->
+<section class="sec final" id="get">
+  <div class="final-bg" aria-hidden="true"><div class="rays"></div></div>
+  <div class="wrap final-inner" data-reveal>
+    <img class="final-icon" src="img/icon-256.webp" width="128" height="128" loading="lazy" alt="Grabbit Duo app icon">
+    <h2 class="neon neon-sm">READY TO GRAB?</h2>
+    <p class="lead center">Free on the App Store, for iPhone and iPhone Duo.</p>
+    <a class="badge appstore big" href="https://apps.apple.com/app/id6847041001" data-store>
+      <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="210" height="70" loading="lazy" alt="Download on the App Store" onerror="this.parentNode.classList.add('nobadge')">
+      <span class="badge-fallback">Download on the App Store</span>
+    </a>
   </div>
+</section>
 
-  <div class="card">
-    <h3>Why are there ads?</h3>
-    <p>Ads keep Grabbit free. They only show between levels, never during a try. One purchase of Remove Ads turns them off for good. Ads you choose to watch for a reward stay optional.</p>
+<!-- ============================ HELP ============================ -->
+<section class="sec help" id="help">
+  <div class="wrap help-wrap">
+    <div class="sec-head" data-reveal>
+      <p class="led led-pink">HELP</p>
+      <h2 class="h2">Questions?</h2>
+      <p class="lead">Write to us at <a href="mailto:apps@sawatechnologies.org">apps@sawatechnologies.org</a> and we'll get back to you. The <a href="support.html">support page</a> has everything below too.</p>
+    </div>
+    <div class="faq">
+      <details><summary>How do I play?</summary><p>Move the joystick to aim the claw, then press DROP. If the claw holds on, the capsule drops into the prize hole and it's yours. Tap the capsule to open it.</p></details>
+      <details><summary>What are levels?</summary><p>Each level is a small goal, like winning 3 prizes in 9 tries. Clear it to move up and get a bonus capsule with a figure you don't have yet. Miss it and you try the level again.</p></details>
+      <details><summary>How does it work on iPhone Duo?</summary><p>Fold your iPhone Duo halfway: the machine is on the top half and the controls lie flat below. Tilt the top half back to see in from a little higher. Close it to see your shelf on the outside screen.</p></details>
+      <details><summary>What does shaking do?</summary><p>Shaking bumps the machine and the prizes slide. During a try you get one bump; a second one is a TILT and the try is lost. You can turn shaking off in Settings.</p></details>
+      <details><summary>Are the odds fair?</summary><p>Every figure's odds are shown in the game, under SHELF, then SEE THE ODDS. Capsules can only be won by playing, never bought, and store items never change your odds.</p></details>
+      <details><summary>Why are there ads?</summary><p>Ads keep Grabbit free. They only show between levels, never during a try. One purchase of Remove Ads turns them off for good. Ads you choose to watch for a reward stay optional.</p></details>
+      <details><summary>I bought something but don't have it</summary><p>Open Settings in the game and tap Restore purchases. Make sure you're signed in with the same Apple Account you used to buy it.</p></details>
+      <details><summary>Can I get a refund?</summary><p>Purchases go through Apple, so refunds do too. Visit <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> and sign in with your Apple Account.</p></details>
+    </div>
   </div>
+</section>
 
-  <div class="card">
-    <h3>I bought something but don't have it</h3>
-    <p>Open Settings in the game and tap Restore purchases. Make sure you're signed in with the same Apple Account you used to buy it.</p>
-  </div>
-
-  <div class="card">
-    <h3>Can I get a refund?</h3>
-    <p>Purchases go through Apple, so refunds do too. Visit <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> and sign in with your Apple Account.</p>
-  </div>
-
-  <footer>
-    &copy; 2026 Sawa Technologies. Grabbit is proudly made in Italy with a cup of espresso.
-  </footer>
 </main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <img class="sawa" src="img/sawa-studio.webp" width="360" height="539" loading="lazy" alt="Sawa Studio">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="mailto:apps@sawatechnologies.org">Contact</a>
+      <a href="https://apps.apple.com/app/id6847041001" data-store>App Store</a>
+    </nav>
+    <p class="fine">&copy; 2026 Sawa Technologies. Grabbit is proudly made in Italy with a cup of espresso.</p>
+    <p class="fine tm">Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
 </body>
 </html>
