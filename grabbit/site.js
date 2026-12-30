@@ -1,15 +1,21 @@
 /* Grabbit Duo website: reveals, sticky download bar, video play/pause, App Store links. */
 (function () {
   var APP_ID = '6847041001';
-  // App Store Connect campaign tracking: add the provider token to measure which ad sent people.
-  var PROVIDER_TOKEN = '';
+  // App Store Connect campaign tracking: provider token, so App Store Connect shows which ad sent people.
+  var PROVIDER_TOKEN = '129990708';
 
   var params = new URLSearchParams(location.search);
   var variant = (params.get('v') === 'iphone' || location.hash === '#iphone') ? 'iphone' : 'duo';
 
-  // App Store links (keep campaign token when tracking is set up)
+  // App Store links with campaign tracking. The source comes from the link (ct / utm_campaign)
+  // or, for ad clicks, from the in-app browser the visitor arrived in.
   var href = 'https://apps.apple.com/app/id' + APP_ID;
-  var ct = params.get('ct') || params.get('utm_campaign');
+  var ua = navigator.userAgent || '';
+  var source = /musical_ly|bytedance|tiktok/i.test(ua) ? 'tiktok'
+    : /instagram/i.test(ua) ? 'instagram'
+    : /FBAN|FBAV|FB_IAB|FBIOS/.test(ua) ? 'facebook'
+    : (document.referrer ? 'web-referral' : 'web-direct');
+  var ct = params.get('ct') || params.get('utm_campaign') || (source + '-' + variant);
   if (PROVIDER_TOKEN && ct) {
     href = 'https://apps.apple.com/app/apple-store/id' + APP_ID +
       '?pt=' + encodeURIComponent(PROVIDER_TOKEN) + '&ct=' + encodeURIComponent(ct.slice(0, 100)) + '&mt=8';
